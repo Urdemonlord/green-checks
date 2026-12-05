@@ -9,7 +9,7 @@ const LINE =
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const chars = [...LINE].length;
 
-if (chars < 1 || chars > 140 || LINE.trim().length === 0 || LINE.includes("\n")) {
+if (chars < 1 || chars > 140 || LINE.trim().length === 0 || LINE.includes("\n") || [...LINE].some((c) => c < " ")) {
   console.error(`entry rejected by the gate: ${chars} characters`);
   process.exit(1);
 }
